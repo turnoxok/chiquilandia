@@ -47,6 +47,7 @@ async function iniciar() {
   if (ref) return estado(ref);
   { const q = new URLSearchParams(location.search), pl = (S.pub.planes || []).find(p => p.id === q.get('plan')); if (pl) S.pre = { plan: pl, turno: q.get('turno') || '' }; }
   S.mes = new Date().getFullYear() + '-' + pad(new Date().getMonth() + 1);
+  if (S.cfg.asistente && S.cfg.comboPrimero && S.pre) { A.plan = S.pre.plan; A.deLink = true; S.pre = null; }   // viene de «Reservar este combo»: entra al asistente con el combo ya elegido
   if (S.cfg.asistente && !S.pre) { S.asis = true; const q = new URLSearchParams(location.search); if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('cumple') || '')) { A.cumple = q.get('cumple'); A.nino = (q.get('nino') || '').slice(0, 60); A.edad = (q.get('edad') || '').replace(/\D/g, '').slice(0, 2); if (A.nino && A.edad) return trasInicio(); } return asisInicio(); }
   calendario();
 }
@@ -136,7 +137,7 @@ const cupoTxt = p => p.ninos > 0 || p.adultos > 0 ? [p.ninos > 0 && p.ninos + ' 
 const cupoDe = p => p.ninos > 0 || p.adultos > 0 ? (p.ninos || 0) + (p.adultos || 0) : Number((/(\d+)\s+personas/i.exec(p.descripcion || '') || [])[1]) || 0;
 const extraDe = p => extrasPlan(p) || (conExtras(p) && Number(S.pub.extraPrecio) > 0 ? { nino: Number(S.pub.extraPrecio), adulto: Number(S.pub.extraPrecio) } : null);
 const montoExtraA = p => { const e = p && extraDe(p); return e ? A.nx * e.nino + A.ax * e.adulto : 0; };
-const trasInicio = () => S.cfg.comboPrimero ? asisElegir() : asisInvitados();
+const trasInicio = () => !S.cfg.comboPrimero ? asisInvitados() : A.deLink && A.plan ? asisExtras() : asisElegir();
 function asisElegir() {
   const go = h('button', { class: 'btn block', disabled: !A.plan, onclick: () => A.plan && asisExtras() }, 'Seguir');
   asPagina(2, atrasBtn('Volver', asisInicio), h('h2', { class: 'asT' }, 'Elegí el combo'), h('p', { class: 'muted' }, 'Después podés sumar invitados extra.'),
@@ -146,6 +147,7 @@ function asisElegir() {
   window.scrollTo(0, 0);
 }
 function asisExtras() {
+  A.deLink = true;   /* ya eligió combo: si vuelve al inicio no se lo pregunta de nuevo */
   const p = A.plan, e = extraDe(p); if (!e) return asisDias();
   const tot = h('div', { class: 'astot' }), go = h('button', { class: 'btn block', onclick: () => asisDias() }), pinta = [];
   const num = (k, t, pr) => { const n = h('b', { 'aria-live': 'polite' }), men = h('button', { type: 'button', 'aria-label': 'Menos ' + t, onclick: () => { A[k] = Math.max(0, A[k] - 1); act(); } }, '−');
@@ -168,7 +170,8 @@ function asisInicio() {
       h('label', { class: 'field' }, h('span', null, 'Nombre del cumpleañero/a'), h('input', { name: 'nino', required: true, maxlength: '60', autocomplete: 'off', value: A.nino })),
       h('label', { class: 'field' }, h('span', null, '¿Cuántos años cumple?'), h('input', { name: 'edad', type: 'number', required: true, min: '1', max: '18', inputmode: 'numeric', value: A.edad }))),
     h('button', { class: 'btn block' }, 'Seguir'));
-  asPagina(1, h('h2', { class: 'asT' }, '¡Armemos la fiesta!'), h('p', { class: 'muted' }, S.cfg.comboPrimero ? 'Contanos del cumple, elegí el combo y te mostramos los días y horarios libres.' : 'Contanos del cumple y te mostramos los días, horarios y combos que te convienen.'), f);
+  const elegido = S.cfg.comboPrimero && A.plan ? h('div', { class: 'precombo' }, h('span', { class: 'muted small', style: 'font-weight:600' }, 'Tu combo'), h('b', null, nomPlan(A.plan) + ' · ' + money(A.plan.precio)), h('button', { type: 'button', class: 'link', onclick: () => { A.plan = null; A.deLink = false; asisInicio(); } }, 'Elegir otro combo')) : '';
+  asPagina(1, h('h2', { class: 'asT' }, '¡Armemos la fiesta!'), elegido, h('p', { class: 'muted' }, S.cfg.comboPrimero ? (A.plan ? 'Contanos del cumple y te mostramos los días y horarios libres.' : 'Contanos del cumple, elegí el combo y te mostramos los días y horarios libres.') : 'Contanos del cumple y te mostramos los días, horarios y combos que te convienen.'), f);
 }
 
 function asisInvitados() {
