@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<script src="./tema.js?v=76"></script>
+<script src="./tema.js?v=77"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Combos y precios — CHIQUILANDIA</title>
 <meta name="description" content="Combos, precios y horarios de CHIQUILANDIA, el primer pelotero de Salta. Reservá tu fecha online." />
@@ -461,7 +461,7 @@ function armar0(c){
   /* descripción en renglones: «Título: cosa · cosa · cosa» se muestra como lista con título; lo demás, como texto */
   /* menús y listas de cada ChiquiCombo (no entran en la descripción del panel, que admite 400 letras). Se suman a lo que diga el panel, según el número del combo */
   var LUNCH='Menú para los papis: Sándwich de miga · Empanadas (carne, jamón y queso) · Pizzas · Papas fritas · Espacio para preparar infusiones (café, mate)\nMenú para los peques: Sándwich de miga · Panchos · Pizzas · Snacks dulces y salados (papas fritas, chizitos, puflitos, golosinas)\nCosas dulces: Maicenitas · Cubanitos con dulce de leche · Suspiros con dulce de leche · Pepas con membrillo · Palmeritas · Galletas de vainilla y chocolate';
-  var LISTAS={1:'¿Qué incluye?: Servicio con personal en el salón de adultos y de niños, juegos y cocina · Pelotero estructural de 2 pisos con laberinto, obstáculos, tobogán y tubos · Inflable laberinto · Cancha de fútbol · Tirolesa · Laberinto de elástico · Casa de muñecas · Casa de arte y pintacaritas · Metegol · Tejo · Escenario con animación y sillón trono para el cumpleañero o la cumpleañera · Candy bar · Tarjeta de invitación virtual · Vajilla y servilletas\nPara los más peques: Zona blanda para menores de 3 años · Piscina de pelotas · Tobogán · Casita · Sube y baja · Rayuela\nPara los papis: Sector para 70 adultos · Coffee con café, infusiones y agua caliente\nEl salón: Acondicionado para frío y calor · Galería exterior techada · Baños para grandes y chicos · Cambiador para bebés',2:LUNCH,3:LUNCH};
+  var LISTAS={1:'¿Qué incluye?: Servicio con personal en el salón de adultos y de niños, juegos y cocina · Pelotero estructural de 2 pisos con laberinto, obstáculos, tobogán y tubos · Inflable laberinto · Cancha de fútbol · Tirolesa · Laberinto de elástico · Casa de muñecas · Casa de arte · Metegol · Tejo · Escenario con sillón trono para el cumpleañero o la cumpleañera · Candy bar · Tarjeta de invitación virtual · Vajilla y servilletas\nPara los más peques: Zona blanda para menores de 3 años · Piscina de pelotas · Tobogán · Casita · Sube y baja · Rayuela\nPara los papis: Sector para 70 adultos · Coffee con café, infusiones y agua caliente\nEl salón: Acondicionado para frío y calor · Galería exterior techada · Baños para grandes y chicos · Cambiador para bebés',2:LUNCH,3:LUNCH};
   var conListas=function(p,t){var m=/chiqui\s*combo\s*(\d)/i.exec(p.nombre||''),x=m&&LISTAS[m[1]];if(!x)return t;var l=String(t).split('\n');return [l[0],x].concat(l.slice(1)).join('\n')};
   var detalle=function(t){return String(t).split(/\n+/).map(function(l){l=l.trim();if(!l)return '';var m=/^([^:]{3,45}):\s*(.+)$/.exec(l);if(!m)return '<p class="for">'+esc(l)+'</p>';var it=m[2].split(' · ');
     return '<div class="lst"><h4>'+esc(m[1])+'</h4>'+(it.length>1?'<ul>'+it.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>'+esc(m[2])+'</p>')+'</div>'}).join('')};
@@ -474,7 +474,7 @@ function armar0(c){
     var bands=gp.map(function(g){var v=pr(p,g.ref);
       var tag=multiP&&v===minP?'<span class="tag">⭐ Mejor precio</span>':'';
       if(g.unif){var pd={},ord=[];g.turnos.forEach(function(t){if(!pd[t.dias]){pd[t.dias]=[];ord.push(t.dias)}pd[t.dias].push(frP(t))});
-        return '<div class="band"><h4>Todos los horarios</h4><div class="hrs">'+ord.map(function(k){return '<b>'+esc(dias(k))+':</b> '+esc(pd[k].join(' · '))+' hs'}).join('<br>')+'<br><b>De lunes a jueves el horario es flexible:</b> podés empezar, por ejemplo, media hora después. Consultanos por WhatsApp.</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}
+        return '<div class="band"><h4>Todos los horarios</h4><div class="hrs">'+ord.map(function(k){return '<b>'+esc(dias(k))+':</b> '+esc(pd[k].join(' · '))+' hs'}).join('<br>')+'<br><b>De lunes a jueves el horario es flexible:</b> podés empezar, por ejemplo, media hora después. Consultanos por WhatsApp.<br><b>De regalo de lunes a jueves:</b> animación con premios y pintacaritas.</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}
       var tit=(g.promo?esc((g.et||'Promo')+' · ')+dias(g.dias).toLowerCase():esc(dias(g.dias)));
       var hrs=g.turnos.map(function(t){return frP(t)}).join(' · ')+' hs';
       return '<div class="band">'+tag+'<h4>'+tit+'</h4><div class="hrs">'+esc(hrs)+'</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}).join('');
