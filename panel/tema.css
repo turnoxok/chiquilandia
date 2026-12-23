@@ -35,3 +35,8 @@ input[type=checkbox]::after{content:"";width:10px;height:6px;border:solid var(--
 input[type=radio]:checked,input[type=checkbox]:checked{background:var(--brand);border-color:var(--brand)}
 input[type=radio]:checked::after{transform:scale(1)}input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
 input[type=radio]:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* Chiquilandia: sobre fondo rojo, los avisos en tonos claros para que se lean */
+:root{--ok:#dff5c4;--warn:#ffe08a;--bad:#ffdcd6;--mute:rgba(255,255,255,.86)}
+.btn.bad{color:#7a0c0e}
+body::before{display:none}

@@ -4,7 +4,7 @@ Dominio: **chiquilandia.tuweeb.com** · repo `turnoxok/chiquilandia` · cliente 
 Salón de fiestas infantiles en Ciudad de Salta (Salta). Pasó de demo a cliente el 23/12/2026.
 
 ## Qué tiene
-- Web 3D con su logo y sus colores (rojo #d01317 y blanco), copia del molde de demo al 23/12.
+- Web 3D con su logo y sus colores (rojo #CF1518 dominante, blanco y acentos), copia del molde de demo al 23/12.
 - Combos, reservas online, panel del dueño, galería, invitación (con invitaciones IA si se le cargan créditos) y mapa.
 
 ## Cómo se trabaja acá
@@ -32,8 +32,10 @@ Revisado el 2026-12-23.
 **Anda**
 - 2026-12-23 · Sitio creado con «Pasar a cliente» en chiquilandia.tuweeb.com, con su 3D guardado, reservas conectadas a su planilla y acceso al panel para el dueño.
 - 2026-12-23 · Títulos y vista al compartir de todas las páginas con su nombre, imagen para compartir (logo sobre su rojo), ícono del sitio y del panel, `robots.txt`, `sitemap.xml`, `llms.txt` y datos para Google. Link limpio (sin `?d=`).
+- 2026-12-23 · Marca nueva, pedida por Ronaldo: rojo #CF1518 dominante, blanco para letras y acentos rosa #CF3780, naranja #EF9D16, azul #2A3F92 y verde #71A42E. Logo nuevo «Salón de eventos» en todo el sitio (`assets/marca/logo.svg`) y con volumen en el 3D (`logo-fondo.svg` silueta blanca + `logo-letras.svg` letras rojas). Páginas con fondo rojo y cada combo con su color. WhatsApp y mapa andando.
+- **Ojo:** los colores y el logo de la web salen del bloque «CHIQUILANDIA: marca propia» de `tema.js` y mandan sobre la ficha del admin y el panel. Si cambian, se cambian ahí. Sigue valiendo aunque se vuelva a publicar el 3D desde el editor.
 
 **A medias**
-- Dirección: en reservas aparece «Tu dirección, tu ciudad» hasta que se cargue la dirección real en el panel (Ajustes).
+- Dirección: se muestra «Los Tiatines 83, Ciudad de Salta, Salta» (la de la ficha, fijada en `tema.js`) hasta que se cargue en el panel (Ajustes); la del panel manda.
 - Combos, horarios y fotos: son los del molde; hay que cargar los reales en el panel.
 - Google Search Console y Bing: sin verificar todavía (se suman cuando Ronaldo tenga los códigos).

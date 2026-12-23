@@ -29,7 +29,17 @@ function idDemo(){var d=String(q.d||'chiquilandia').toLowerCase();if(/^[a-z0-9][
   /* el sitio principal sin ?d= solo recuerda la demo un rato (para "Volver al sitio"); reservar, panel y las demás páginas, 90 días */
   var vida=enRaiz?6*3600e3:90*864e5;if(Date.now()-(g.t||0)>vida){ls('r',DK);return ''}
   if(enRaiz)ls('s',DK,JSON.stringify({id:g.id,t:Date.now()}));return g.id}
-function aDemo(d){return{color:d.color||'',color2:d.color2||'',color3:d.color3||'',color4:d.color4||'',logo:d.logo||'',logo3d:d.logo3d||'',nombre:d.nombre||''}}
+/* ── CHIQUILANDIA: marca propia (23/12/2026, pedido de Ronaldo). Manda sobre la ficha del admin: rojo como color principal, blanco para letras y botones,
+   y rosa, naranja, azul y verde como acentos. El logo sale de assets/marca (logo.svg completo; logo-fondo.svg + logo-letras.svg para el 3D). Si cambia el logo o un color, se cambia acá. */
+var M={rojo:'cf1518',rosa:'cf3780',naranja:'ef9d16',azul:'2a3f92',verde:'71a42e',logo:RAIZ+'assets/marca/logo.svg',fondo3d:RAIZ+'assets/marca/logo-fondo.svg',letras3d:RAIZ+'assets/marca/logo-letras.svg',
+  /* dirección de la ficha: se usa mientras en el panel (Ajustes) no haya una cargada */
+  dir:'Los Tiatines 83, Ciudad de Salta, Salta'};
+function sinDir(x){x=String(x||'').trim();return !x||/^Tu direcci[oó]n/i.test(x)}
+function mapaDe(dir){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dir)}
+/* completa la dirección y el mapa en los datos que usan combos y reservas */
+T.completar=function(c){if(c){if(sinDir(c.direccion))c.direccion=M.dir;if(!c.mapsUrl)c.mapsUrl=mapaDe(c.direccion)}return c};
+T.marca=M;T.planColores=['#'+M.azul,'#'+M.verde,'#'+M.rosa,'#'+M.naranja];
+function aDemo(d){if(T.cliente)return{color:M.rojo,color2:M.rosa,color3:M.azul,color4:M.naranja,logo:M.logo,logo3d:'',nombre:d.nombre||''};return{color:d.color||'',color2:d.color2||'',color3:d.color3||'',color4:d.color4||'',logo:d.logo||'',logo3d:d.logo3d||'',nombre:d.nombre||''}}
 var SUSP=false;function suspender(sus){SUSP=sus;var e=document.getElementById('tema-susp');if(!sus){if(e)e.remove();return}
   if(e)return;var mk=function(){if(!SUSP||document.getElementById('tema-susp'))return;var d=document.createElement('div');d.id='tema-susp';d.setAttribute('role','alert');
     d.style.cssText='position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(#2b1c44,#1a1026);color:#fbf9ff;font:600 16px Montserrat,system-ui,sans-serif';
@@ -102,20 +112,33 @@ T.escHsl=function(h,s,l){if(!FAM)return null;h=((h%360)+360)%360;if(s<.35||l<.12
   var f=h>=240&&h<300?FAM[0]:(h>=300||h<25)?FAM[1]:h>=175&&h<240?FAM[2]:FAM[3];
   if(f[1]<.12)return[f[0],f[1],Math.min(.95,Math.max(.12,l+(f[2]-.5)*.3))];return[f[0],Math.min(1,Math.max(.35,f[1]*(.55+.45*s))),Math.min(.95,Math.max(.14,l+(f[2]-.5)*.35))]};
 T.colorear=function(c,url){if(T.sinRecolor||!mapa||!c||!c.getHSL||/#logo[.]svg/.test(url||''))return c;var q={h:0,s:0,l:0};c.getHSL(q,'srgb');var r=T.escHsl(q.h*360,q.s,q.l);if(r)c.setHSL(r[0]/360,r[1],r[2],'srgb');return c};
+if(T.cliente)(function(){
+  /* cada familia de color del 3D pasa a un color de la marca, conservando sus claros y oscuros. El rojo se lleva los violetas (lo principal: torre, tobogán, tótem, banderas) */
+  function fam(h){return h>=240&&h<300?M.rojo:(h>=300||h<25)?M.rosa:h>=175&&h<240?M.azul:h>=60&&h<175?M.verde:M.naranja}
+  var REFL={};REFL[M.rojo]=.52;REFL[M.rosa]=.59;REFL[M.azul]=.58;REFL[M.naranja]=.58;REFL[M.verde]=.45;
+  function pasar(h,s,l){var c=fam(h),o=toHsl(c);return[o[0],o[1],Math.min(.9,Math.max(.12,o[2]+(l-REFL[c])*.6))]}
+  T.escHsl=function(h,s,l){h=((h%360)+360)%360;if(s<.35||l<.12||l>.93)return null;if(h>=60&&h<175)return null;if(h>=8&&h<=45&&s<.66)return null;return pasar(h,s,l)};
+  T.colorearGlobo=function(c){var q={h:0,s:0,l:0};if(!c||!c.getHSL||T.sinRecolor)return c;c.getHSL(q,'srgb');if(q.s<.3||q.l<.12||q.l>.93)return c;var r=pasar(q.h*360,q.s,q.l);c.setHSL(r[0]/360,r[1],r[2],'srgb');return c};
+})();
 /* globos: todos los colores de juego toman la marca (los verdes también, al secundario), así cada racimo queda con los colores del salón */
-T.colorearGlobo=function(c){if(T.sinRecolor||!mapa||!FAM||!c||!c.getHSL)return c;var q={h:0,s:0,l:0};c.getHSL(q,'srgb');var h=q.h*360;if(q.s<.3||q.l<.12||q.l>.93)return c;
+if(!T.cliente)T.colorearGlobo=function(c){if(T.sinRecolor||!mapa||!FAM||!c||!c.getHSL)return c;var q={h:0,s:0,l:0};c.getHSL(q,'srgb');var h=q.h*360;if(q.s<.3||q.l<.12||q.l>.93)return c;
   var f=h>=240&&h<300?FAM[0]:(h>=300||h<25)?FAM[1]:h>=175&&h<240?FAM[2]:h>=60&&h<175?FAM[1]:FAM[3];
   var r=f[1]<.12?[f[0],f[1],Math.min(.95,Math.max(.12,q.l+(f[2]-.5)*.3))]:[f[0],Math.min(1,Math.max(.35,f[1]*(.55+.45*q.s))),Math.min(.95,Math.max(.14,q.l+(f[2]-.5)*.35))];c.setHSL(r[0]/360,r[1],r[2],'srgb');return c};
 T.hexEscena=function(x){var h=limpio(x);if(T.sinRecolor||!h||!mapa)return x;var o=toHsl(h),r=T.escHsl(o[0],o[1],o[2]);return r?'#'+toHex(r[0],r[1],r[2]):x};
 /* primera visita: la página ya armó sus constantes de color (menú, barra, cursor…) con el verde original antes de conocer la marca; acá se corrigen una sola vez */
-T.tarde=false;T.recolorear=function(l){if(T.sinRecolor||!T.tarde||!mapa)return;T.tarde=false;l.forEach(function(p){if(p&&p[0]&&typeof p[0][p[1]]==='string')p[0][p[1]]=T.hex(p[0][p[1]])})};
-T.hex=function(x){var h=limpio(x);if(!h||!mapa)return x;var o=toHsl(h),r=T.mapHsl(o[0],o[1],o[2]);return r?'#'+toHex(r[0],r[1],r[2]):x};
+T.tarde=false;T.recolorear=function(l){if(T.cliente&&!T.sinRecolor){if(l[0]&&l[0][0])l[0][0].bg='#'+M.rojo;if(l[1]&&l[1][0])l[1][0].accent='#ffffff';T.tarde=false;return}if(T.sinRecolor||!T.tarde||!mapa)return;T.tarde=false;l.forEach(function(p){if(p&&p[0]&&typeof p[0][p[1]]==='string')p[0][p[1]]=T.hex(p[0][p[1]])})};
+T.hex=function(x){
+  /* botones y barras del 3D: rojo de la marca; la línea de avance, blanca */
+  if(T.cliente&&!T.sinRecolor){var hc=limpio(x);if(hc==='8dc63f')return '#ffffff';if(ORIG.indexOf(hc)>=0||hc==='dbe878'||hc==='3f8a28')return '#'+M.rojo}
+  var h=limpio(x);if(!h||!mapa)return x;var o=toHsl(h),r=T.mapHsl(o[0],o[1],o[2]);return r?'#'+toHex(r[0],r[1],r[2]):x};
 /* Logo para el 3D: solo si es un SVG; el visor lo extruye. Se devuelve con su proporción para encajarlo en el lugar del logo original */
 function svg3d(u){if(!/^data:image\/svg\+xml/i.test(u||''))return null;try{var p=u.split(','),x=p.slice(1).join(','),t=/;base64/i.test(p[0])?atob(x):decodeURIComponent(x),vb=/viewBox\s*=\s*["']([^"']+)["']/.exec(t),w,h;if(vb){var n=vb[1].trim().split(/[\s,]+/).map(Number);w=n[2];h=n[3]}else{w=parseFloat((/\swidth\s*=\s*["']?([\d.]+)/.exec(t)||[])[1]);h=parseFloat((/\sheight\s*=\s*["']?([\d.]+)/.exec(t)||[])[1])}return w>0&&h>0?{url:u+'#logo.svg',aspect:w/h}:null}catch(e){return null}}
 /* El visor 3D llama a esto con su lista de objetos cuando la marca ya está lista: cambia el logo y lo encaja en el lugar del original */
 T.aplicarLoader=function(L){if(!L)return;
   /* web del cliente con su propia pantalla de carga (no es el dibujo de la plantilla): se respeta tal cual la armó en el editor */
   if(T.cliente&&String(L.svg||'').indexOf('0 0 11808 1538.95')<0)return;
+  if(T.cliente){/* carga: fondo rojo, silueta blanca con volumen y letras rojas adelante */
+    L.background='#'+M.rojo;L.lineColor='#ffffff';L.svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55138.34 13885.32"></svg>';T.loaderSil=M.fondo3d;T.loaderFront=M.logo;T.loaderImg=M.logo;return}
   try{
     if(T.plano){
       /* logo plano sobre su silueta, igual que en el 3D: el contorno se dibuja y después aparece el logo */
@@ -138,7 +161,7 @@ T.silBox=function(){try{var sp=T.logo3dRaw.split(','),sx=/;base64/i.test(sp[0])?
 T.datosDemo=function(){var d=T.demo;if(!d)return null;if(T._dd)return T._dd;var x=d.datos||{},c={};
   /* lo que se carga en el panel (Ajustes) de esta demo manda sobre lo del alta */
   try{var st=JSON.parse(localStorage.getItem('tuweeb-demo-v1:'+d.id)||'null'),f=st&&st.e&&st.e.hojas&&st.e.hojas.Config||[];f.forEach(function(r){if(r&&r[0])c[r[0]]=r[1]});if(d.fichaV&&localStorage.getItem('tuweeb-fv:'+d.id)!==d.fichaV){['direccion','mapsUrl'].forEach(function(k){if(x[k]!==undefined)c[k]=x[k]});if(x.whatsapp)c.whatsapp=x.whatsapp}}catch(e){}
-  var wa=String(c.whatsapp||d.whatsapp||x.whatsapp||'').replace(/\D/g,''),dir=String(c.direccion||x.direccion||'').trim(),mp=String(c.mapsUrl||x.mapsUrl||'').trim();if(/^Tu direcci[oó]n/i.test(dir))dir='';
+  var wa=String(c.whatsapp||d.whatsapp||x.whatsapp||'').replace(/\D/g,''),dir=String(c.direccion||x.direccion||'').trim(),mp=String(c.mapsUrl||x.mapsUrl||'').trim();if(sinDir(dir))dir=T.cliente?M.dir:'';
   return T._dd={nombre:d.nombre||T.nombre||'Tu salón',dir:dir,generica:!dir,wa:wa,tel:wa?'+'+wa:'',maps:mp||(dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dir):'')}};
 /* aviso para los botones que todavía no tienen su dato */
 T.avisoSinConfig=function(tipo){var t=document.getElementById('tw-aviso');if(t)t.remove();var ws=/wa/.test(tipo||''),vd=/vid/.test(tipo||''),pn=T.demoId?T.raiz+'panel/?d='+T.demoId+(vd?'&activar=1':''):T.raiz+'panel/';
@@ -163,7 +186,23 @@ T.aplicarDatos=function(P){var D=T.datosDemo();if(!D||!P)return;
   if(P.fab){P.fab.phone=D.wa;P.fab.address=D.dir;P.fab.mapUrl=D.maps;P.fab.waText='¡Hola! Quiero consultar por una reserva en '+nom+'.';if(!D.wa)P.fab.wa=false;if(!D.maps)P.fab.map=false}};
 /* luz interna: un destello suave y centrado sobre la cara del cartel (PNG generado al vuelo), como el centro más claro de un panel con luz de fondo */
 T.haloUrl=function(aspect){try{var cv=document.createElement('canvas'),w=256,h=Math.max(64,Math.min(512,Math.round(256/(aspect||1)))),x=cv.getContext('2d');cv.width=w;cv.height=h;x.setTransform(w/2,0,0,h/2,w/2,h/2);var g=x.createRadialGradient(0,0,0,0,0,1.05);g.addColorStop(0,'rgba(255,250,235,.62)');g.addColorStop(.45,'rgba(255,250,235,.38)');g.addColorStop(.8,'rgba(255,250,235,.14)');g.addColorStop(1,'rgba(255,250,235,0)');x.fillStyle=g;x.fillRect(-1,-1,2,2);return cv.toDataURL('image/png')}catch(e){return''}};
-T.aplicarObjetos=function(OBJ){if(T.sinRecolor||!T.logo3d||!OBJ)return;var extra=[];OBJ.forEach(function(o){if(o&&/logo-slogan[.]svg/.test(o.url||'')){o.url=T.logo3d.url;var m=Math.min(5.014/T.logo3d.aspect,2.2)*1.18;(o.keyframes||[]).forEach(function(k){k.scale=k.scale*m});
+T.aplicarObjetos=function(OBJ){
+  if(T.cliente&&OBJ){/* logo con volumen de verdad: la silueta blanca extruida y, apoyadas adelante, las letras rojas también extruidas */
+    /* más peso al rojo: columnas de la entrada, globo aerostático y el primer arco del camino */
+    var arco=0,fijo=function(o,c){o.matColor='#'+c;o.colorFijo=true};
+    OBJ.forEach(function(o){var u=String(o&&o.url||''),mc=String(o&&o.matColor||'').toLowerCase();
+      if(/pilares-piscina/.test(u))fijo(o,M.rojo);else if(/botas-violetas/.test(u))fijo(o,M.naranja);
+      else if(/portales-de-ar/.test(u)&&mc==='#e9468f'&&!arco++)fijo(o,M.rojo);
+      else if(/^data:/.test(u)&&mc==='#e9468f'){try{if(/0 0 250 500/.test(atob(u.split(',')[1])))fijo(o,M.rojo);else fijo(o,M.naranja)}catch(e){}}});
+    var mas=[],AF=55138.34/13885.32,AL=12271.7/13885.32;
+    OBJ.forEach(function(o){if(!o||!/logo-slogan[.]svg/.test(o.url||''))return;var m=Math.min(5.014/AF,2.2)*1.18,ex=+o.ext||.05,bv=o.bev==null?.3:+o.bev;
+      o.url=M.fondo3d;o.colorFijo=true;o.mat='plastic';o.matColor='#ffffff';(o.keyframes||[]).forEach(function(k){k.scale*=m});
+      var c=JSON.parse(JSON.stringify(o));c.url=M.letras3d;c.matColor='#'+M.rojo;c.ext=ex*.8;
+      var frente=ex/2+Math.min(ex*.45,bv*.05)+c.ext*.5;
+      c.keyframes.forEach(function(k){var s=k.scale,d=frente*s,ry=(k.rotationY||0)*Math.PI/180;k.position=[k.position[0]+Math.sin(ry)*d,k.position[1],k.position[2]+Math.cos(ry)*d];k.scale=s*AL});
+      mas.push(c)});
+    mas.forEach(function(c){OBJ.push(c)});return}
+if(T.sinRecolor||!T.logo3d||!OBJ)return;var extra=[];OBJ.forEach(function(o){if(o&&/logo-slogan[.]svg/.test(o.url||'')){o.url=T.logo3d.url;var m=Math.min(5.014/T.logo3d.aspect,2.2)*1.18;(o.keyframes||[]).forEach(function(k){k.scale=k.scale*m});
   /* backlight: la placa brilla sola (material "neón") y sobre la cara va un destello suave en el centro. Sin resplandor por fuera */
   if(T.plano&&T.silColor){var sc0=T.silColor,rr=/^#/.test(sc0)?rgb(limpio(sc0)):(sc0.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number),hx=rr.map(function(v){return('0'+Math.max(0,Math.min(255,Math.round(v*1.0))).toString(16)).slice(-2)}).join('');o.mat='neon';o.matColor='#'+hx}var hu=T.haloUrl(T.logo3d.aspect);if(hu){var hl=JSON.parse(JSON.stringify(o));hl.url=hu;hl.ext=0;hl.bev=0;hl.seg=0;hl.shadows=false;hl.lit=false;hl.glow=0;hl.mat='matte';hl.keyframes.forEach(function(k){var sc=k.scale;k.scale=sc*.95;var ex1=+o.ext||0;k.position=[k.position[0],k.position[1],k.position[2]+Math.max(0.03,ex1/2+Math.min(ex1*.45,(o.bev==null?.3:+o.bev)*.05)+.006)*sc]});if(T.plano&&T.silColor)extra.push(hl)}
   /* logo plano: la silueta se extruye y el logo (imagen PNG sin fondo) se apoya adelante, sin tocarle los colores */
@@ -192,6 +231,8 @@ function aplicar(){
   var st=R.style;
   /* fondos y tonos oscuros: el tono de la marca; destacados claros: el color de la marca (o el segundo color si lo hay) */
   mapa=function(x){var ac=x[2]>=.5;return ac?[b2[0],Math.min(1,x[1]*ratioA),x[2]]:[((x[0]+dH)%360+360)%360,Math.min(1,Math.max(x[1]*ratio,gris?0:bgb[1]*.5*(1-x[2]))),x[2]]};
+  if(T.cliente){/* páginas: fondo siempre rojo (más oscuro solo para dar profundidad) y todo lo destacado en blanco */
+    var rj=toHsl(M.rojo);mapa=function(x){return x[2]>=.5?[rj[0],0,1]:[rj[0],rj[1],Math.min(.5,rj[2]*Math.pow(x[2]/ref[2],.75))]}}
   ORIG.forEach(function(h){var n=toHex.apply(0,mapa(toHsl(h)));st.setProperty('--t-'+h,'#'+n);st.setProperty('--t-'+h+'-rgb',rgb(n).join(','))});
   var m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content','#'+toHex(ref[0]+dH,Math.min(1,ref[1]*ratio),ref[2]));  /* tarjetas que se apilan: cada una con un color de la marca, siempre lo bastante oscuro para que el texto blanco se lea (contraste mínimo 6) */
   (function(){function lum(hex){var q=rgb(hex).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*q[0]+.7152*q[1]+.0722*q[2]}
@@ -199,6 +240,8 @@ function aplicar(){
       while(1.05/(lum(hx)+.05)<6&&g++<40){l-=.015;hx=toHex(f[0],sat,l)}
       st.setProperty('--sc'+(i+1),'#'+hx);st.setProperty('--sc'+(i+1)+'-t','#'+toHex(f[0],Math.min(.9,sat+.1),.86))});
     st.setProperty('--sc-fg','#fff')})();
+  if(T.cliente&&!document.getElementById('cq-css')){var cq=document.createElement('style');cq.id='cq-css';cq.textContent='.backtop{--bt-fg:#fff!important}.bb-hint{--hc:#fff!important}';document.head.appendChild(cq)}
+  if(T.cliente){st.setProperty('--sc3','#4d7a1c');st.setProperty('--ldr-bg','#'+M.rojo);st.setProperty('--ldr-line','#fff');m&&m.setAttribute('content','#'+M.rojo)}
 }
 var NOM=/Planeta Ni[ñn]os/gi;
 /* en una demo, lo que quedó escrito del lugar original (dirección, teléfono, ciudad) se reemplaza por lo de la demo o por algo genérico */

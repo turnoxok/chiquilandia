@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<script src="./tema.js?v=67"></script>
+<script src="./tema.js?v=68"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Combos y precios — CHIQUILANDIA</title>
 <meta name="description" content="Combos, precios y horarios de CHIQUILANDIA en Ciudad De Salta, Salta. Reservá tu fecha online." />
@@ -238,6 +238,25 @@ window.__planes={clave:clave,cache:c,foto:T.listo.then(function(){return T.demo&
   ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
   ::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
   @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+  /* Chiquilandia: fondo rojo, letras blancas y cada combo con su color (azul, verde, rosa; la promo, naranja) */
+  body:before,body:after{display:none}
+  .lead,.blk>.sub{opacity:1}
+  .qf .qgo,.qc[aria-pressed=true],.qp h3 i,.qtag:not(.alt),.qres.main .qgo{color:var(--bg)}
+  .qf input{border-color:rgba(255,255,255,.55)}
+  .eyebrow,.incl span{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);color:#fff}
+  .incl span:before,.inc li:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23CF1518' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .plan:not(.sk){background:var(--bg2);border:3px solid var(--pc);box-shadow:0 22px 44px -26px rgba(60,0,0,.8)}
+  .plan:not(.sk):before{display:none}
+  .plan:not(.sk) h2{background:var(--pc);color:var(--pt);margin:-26px -22px 18px;padding:22px 22px 18px;border-radius:21px 21px 0 0}
+  .plan .go,.top .go{background:var(--pc);border-color:var(--pc);color:var(--pt)}
+  .plan .for,.plan .sena,.band .hrs,.band .pr em{opacity:.95}
+  .band{background:rgba(0,0,0,.2)}.band .pr strong{color:#fff}.band .tag{background:#fff;color:var(--bg2)}
+  .badge{background:#fff;color:var(--bg2);left:auto;right:18px;z-index:2}
+  .upc{background:var(--bg2);border:0;border-left:8px solid var(--pc)}.upc .plus{color:#fff}
+  .fl+.plus{margin-top:8px}
+  .promo{background:var(--bg2);border:3px solid var(--pc)}.pcell .v{color:#fff}
+  .sc{background:var(--bg2)!important}.sc .tx small{color:#fff}.sc .tx p{opacity:1}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EntertainmentBusiness","name":"CHIQUILANDIA","url":"https://chiquilandia.tuweeb.com/","description":"Salón de fiestas infantiles en Ciudad De Salta, Salta.","image":"https://chiquilandia.tuweeb.com/assets/marca/og.jpg?v=1","telephone":"+5493874686534","address":{"@type":"PostalAddress","streetAddress":"Los Tiatines 83","addressLocality":"Ciudad De Salta","addressRegion":"Salta","addressCountry":"AR"}}</script>
 </head>
@@ -324,7 +343,7 @@ function dias(d){var s=String(d).split(',').map(function(x){return x.trim()}).fi
 var hh=function(h){return String(h).replace(/^0(?=[1-9]:)/,'')};
 var txt=function(id,v){var e=$(id);if(e&&v!=null&&v!=='')e.textContent=v};
 /* colores de cada plan: salen de la paleta del salón (los cuatro colores del logo); si faltan, se derivan del principal */
-function paleta(){var T=window.TEMA||{},h=function(x){x=String(x||'').replace(/^#/,'');return /^[0-9a-f]{6}$/i.test(x)?x.toLowerCase():''},base=h(T.color)||'',l=[h(T.color),h(T.color2),h(T.color3),h(T.color4)].filter(Boolean);
+function paleta(){if(window.TEMA&&TEMA.planColores)return TEMA.planColores;var T=window.TEMA||{},h=function(x){x=String(x||'').replace(/^#/,'');return /^[0-9a-f]{6}$/i.test(x)?x.toLowerCase():''},base=h(T.color)||'',l=[h(T.color),h(T.color2),h(T.color3),h(T.color4)].filter(Boolean);
   function rot(hex,g,minL){var r=parseInt(hex.substr(0,2),16)/255,gg=parseInt(hex.substr(2,2),16)/255,b=parseInt(hex.substr(4,2),16)/255,M=Math.max(r,gg,b),m=Math.min(r,gg,b),L=(M+m)/2,S=0,H=0;
     if(M!==m){var d=M-m;S=L>.5?d/(2-M-m):d/(M+m);H=M===r?(gg-b)/d+(gg<b?6:0):M===gg?(b-r)/d+2:(r-gg)/d+4;H*=60}
     H=(H+g+360)%360;if(minL&&L<minL)L=minL;if(minL&&S>.05&&S<.4)S=.4;var q=L<.5?L*(1+S):L+S-L*S,p=2*L-q,f=function(t){t<0&&(t+=1);t>1&&(t-=1);return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p},hh=H/360;
@@ -451,7 +470,7 @@ function armar0(c){
   $('upgrade').innerHTML=planes.map(function(p,i){
     var inv=/hasta\s+(\d+)\s+invitados/i.exec(p.descripcion||''),dif=null;
     if(i>0){var q=planes[i-1];dif=Math.min.apply(null,turnos.map(function(t){return pr(p,t)-pr(q,t)}));if(!isFinite(dif))dif=p.precio-q.precio}
-    return '<div class="upc"><div class="fl">'+esc(inv?'Hasta '+inv[1]+' invitados':p.nombre)+'</div><div class="plus">'+esc(p.nombre)+'</div>'+(i>0&&dif>0?'<ul><li>Se suma '+(turnos.length>1?'desde ':'')+money(dif)+' al precio de '+esc(planes[i-1].nombre)+'</li></ul>':'')+'</div>'}).join('');
+    return '<div class="upc"'+pcStyle(i)+'><div class="fl">'+esc(inv?'Hasta '+inv[1]+' invitados':p.nombre)+'</div>'+(inv?'<div class="plus">'+esc(p.nombre)+'</div>':'')+(i>0&&dif>0?'<ul><li>Se suma '+(turnos.length>1?'desde ':'')+money(dif)+' al precio de '+esc(planes[i-1].nombre)+'</li></ul>':'')+'</div>'}).join('');
   var gp=grupos.filter(function(g){return g.promo})[0],sec=$('promoSec');
   if(gp){
     var cel=planes.map(function(p){var v=pr(p,gp.ref),mx=Math.max.apply(null,turnos.map(function(t){return pr(p,t)})),ah=mx-v;
@@ -468,7 +487,7 @@ function armar0(c){
 }
 var P=window.__planes,listo=false;
 var ultimo='';
-function pintar(d){if(window.TEMA&&TEMA.nombre)d.nombre=TEMA.nombre;var h=JSON.stringify(d);if(listo&&h===ultimo)return;ultimo=h;listo=true;$('planes').removeAttribute('aria-busy');armar(d)}
+function pintar(d){if(window.TEMA&&TEMA.nombre)d.nombre=TEMA.nombre;if(window.TEMA&&TEMA.completar)TEMA.completar(d);var h=JSON.stringify(d);if(listo&&h===ultimo)return;ultimo=h;listo=true;$('planes').removeAttribute('aria-busy');armar(d)}
 if(P.cache)pintar(P.cache);else P.foto.then(function(d){if(!listo&&d&&d.planes)pintar(d)});
 P.vivo.then(function(d){try{localStorage.setItem(P.clave(),JSON.stringify(d))}catch(e){}pintar(d)}).catch(function(){
   if(listo)return;

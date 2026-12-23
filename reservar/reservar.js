@@ -41,7 +41,7 @@ const pagina = (paso, ...c) => $('#app').replaceChildren(h('div', { class: 'page
 async function iniciar() {
   const P = window.__pre;
   S.cfg = await (P ? P.cfg : fetch('config.json', { cache: 'no-store' }).then(r => r.json()));
-  try { const pj = P && P.pub ? await P.pub : null; S.pub = pj && pj.ok ? (S.cfg.demo ? Object.assign(pj.data, S.cfg.demo) : pj.data) : await llamar('config'); if (window.TEMA && TEMA.nombre) S.pub.nombre = TEMA.nombre; } catch (e) { $('#app').replaceChildren(h('div', { style: 'text-align:center;padding:26vh 1.2rem' }, h('p', { class: 'empty' }, e.message), h('button', { class: 'btn', onclick: () => location.reload() }, 'Reintentar')), window.parent !== window ? h('button', { class: 'weeb-back', onclick: () => parent.postMessage('weeb-cerrar', location.origin) }, '← Volver al sitio') : S.cfg.volver ? h('a', { class: 'weeb-back', href: S.cfg.volver }, '← Volver al sitio') : ''); return; }
+  try { const pj = P && P.pub ? await P.pub : null; S.pub = pj && pj.ok ? (S.cfg.demo ? Object.assign(pj.data, S.cfg.demo) : pj.data) : await llamar('config'); if (window.TEMA && TEMA.completar) TEMA.completar(S.pub); if (window.TEMA && TEMA.nombre) S.pub.nombre = TEMA.nombre; } catch (e) { $('#app').replaceChildren(h('div', { style: 'text-align:center;padding:26vh 1.2rem' }, h('p', { class: 'empty' }, e.message), h('button', { class: 'btn', onclick: () => location.reload() }, 'Reintentar')), window.parent !== window ? h('button', { class: 'weeb-back', onclick: () => parent.postMessage('weeb-cerrar', location.origin) }, '← Volver al sitio') : S.cfg.volver ? h('a', { class: 'weeb-back', href: S.cfg.volver }, '← Volver al sitio') : ''); return; }
   document.title = 'Reservar · ' + S.pub.nombre;
   const ref = refDe();
   if (ref) return estado(ref);
@@ -187,6 +187,8 @@ function asisHorarios() {
     })));
 }
 
+/* cada combo con el mismo color que en la página de combos */
+const colPlan = p => { const c = window.TEMA && TEMA.planColores, i = (S.pub.planes || []).findIndex(x => x.id === p.id); return c && i >= 0 ? 'border-left:10px solid ' + c[i % c.length] : null; };
 function asisCombo() {
   const s = A.slot, o = opciones(s).sort((a, b) => (entra(b) - entra(a)) || a.precio - b.precio), ad = adicionales();
   const fit = o.filter(entra), min = fit.length ? fit[0].precio : null;
@@ -195,7 +197,7 @@ function asisCombo() {
   const act = () => { const pl = A.plan ? o.find(p => p.id === A.plan.id) : null; go.disabled = !pl; totEl.replaceChildren(pl ? h('div', null, h('span', null, 'Combo'), h('b', null, money(pl.precio))) : h('div', null, h('span', { class: 'muted' }, 'Elegí un combo')), A.adic.length ? h('div', null, h('span', null, 'Adicionales'), h('b', null, '+ ' + money(totalAdic()))) : '', pl ? h('div', { class: 'tt' }, h('span', null, 'Total'), h('b', null, money(pl.precio + totalAdic()))) : ''); };
   const plan = p => { const r = regaloDe(p), ok = entra(p), nor = /Precio normal (\$[\d.]*\d)/.exec(p.descripcion || '');
     const menu = (/(Menú \d \([^)]*\))/.exec(p.descripcion || '') || [])[1] || (/^Sin comida/i.test(p.descripcion || '') ? 'Sin comida: la traés vos' : '');
-    return h('label', { class: 'cmb' + (ok ? '' : ' chico') + (ok && p.precio === min ? ' barato' : '') },
+    return h('label', { style: colPlan(p), class: 'cmb' + (ok ? '' : ' chico') + (ok && p.precio === min ? ' barato' : '') },
       h('input', { type: 'radio', name: 'combo', value: p.id, checked: A.plan && A.plan.id === p.id, onchange: () => { A.plan = p; A.adic = A.adic.filter(a => !regaloTiene(p, a)); asisCombo(); } }),
       h('div', null, h('b', null, nomPlan(p)), menu ? h('span', { class: 'mn' }, menu) : '', h('span', { class: 'muted small' }, p.ninos > 0 ? `${p.ninos} niños + ${p.adultos} adultos` : ''),
         r ? h('span', { class: 'rg' }, '🎁 Regalo: ' + r) : '', ok ? '' : h('span', { class: 'muted small' }, 'No alcanza para tus invitados'), ok && p.precio === min && fit.length > 1 ? h('span', { class: 'tg' }, 'Más económico') : ''),
