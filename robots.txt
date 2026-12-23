@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /editor.html
+
+Sitemap: https://chiquilandia.tuweeb.com/sitemap.xml
