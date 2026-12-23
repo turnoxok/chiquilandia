@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<script src="./tema.js?v=72"></script>
+<script src="./tema.js?v=73"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Combos y precios — CHIQUILANDIA</title>
 <meta name="description" content="Combos, precios y horarios de CHIQUILANDIA en Ciudad De Salta, Salta. Reservá tu fecha online." />
@@ -473,7 +473,7 @@ function armar0(c){
     var bands=gp.map(function(g){var v=pr(p,g.ref);
       var tag=multiP&&v===minP?'<span class="tag">⭐ Mejor precio</span>':'';
       if(g.unif){var pd={},ord=[];g.turnos.forEach(function(t){if(!pd[t.dias]){pd[t.dias]=[];ord.push(t.dias)}pd[t.dias].push(frP(t))});
-        return '<div class="band"><h4>Todos los horarios</h4><div class="hrs">'+ord.map(function(k){return '<b>'+esc(dias(k))+':</b> '+esc(pd[k].join(' · '))+' hs'}).join('<br>')+'</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}
+        return '<div class="band"><h4>Todos los horarios</h4><div class="hrs">'+ord.map(function(k){return '<b>'+esc(dias(k))+':</b> '+esc(pd[k].join(' · '))+' hs'}).join('<br>')+'<br><b>De lunes a jueves el horario es flexible:</b> podés empezar, por ejemplo, media hora después. Consultanos por WhatsApp.</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}
       var tit=(g.promo?esc((g.et||'Promo')+' · ')+dias(g.dias).toLowerCase():esc(dias(g.dias)));
       var hrs=g.turnos.map(function(t){return frP(t)}).join(' · ')+' hs';
       return '<div class="band">'+tag+'<h4>'+tit+'</h4><div class="hrs">'+esc(hrs)+'</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}).join('');
