@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<script src="./tema.js?v=74"></script>
+<script src="./tema.js?v=75"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Combos y precios — CHIQUILANDIA</title>
 <meta name="description" content="Combos, precios y horarios de CHIQUILANDIA en Ciudad De Salta, Salta. Reservá tu fecha online." />
@@ -262,6 +262,7 @@ window.__planes={clave:clave,cache:c,foto:T.listo.then(function(){return T.demo&
   .lst ul{list-style:none;display:grid;gap:5px;font-size:.92rem;line-height:1.35}.lst li{padding-left:16px;position:relative}.lst li:before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:#fff}
   .lst p{font-size:.92rem;line-height:1.4}
   .sc:not(:has(img)){height:auto;grid-template-rows:auto}
+  .incl span::before,.incl span::after,.incl span svg{flex:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EntertainmentBusiness","name":"CHIQUILANDIA","url":"https://chiquilandia.tuweeb.com/","description":"Salón de fiestas infantiles en Ciudad De Salta, Salta.","image":"https://chiquilandia.tuweeb.com/assets/marca/og.jpg?v=2","telephone":"+5493874686534","address":{"@type":"PostalAddress","streetAddress":"Los Tiatines 83","addressLocality":"Ciudad De Salta","addressRegion":"Salta","addressCountry":"AR"}}</script>
 </head>
@@ -460,7 +461,7 @@ function armar0(c){
   /* descripción en renglones: «Título: cosa · cosa · cosa» se muestra como lista con título; lo demás, como texto */
   /* menús y listas de cada ChiquiCombo (no entran en la descripción del panel, que admite 400 letras). Se suman a lo que diga el panel, según el número del combo */
   var LUNCH='Menú para los papis: Sándwich de miga · Empanadas (carne, jamón y queso) · Pizzas · Papas fritas · Arrollado de dulce de leche · Maicenitas · Cubanitos y suspiros rellenos con dulce de leche · Espacio para preparar infusiones (café, mate)\nMenú para los peques: Sándwich de miga · Panchos · Pizzas · Maicenitas · Cubanitos y suspiros rellenos con dulce de leche · Snacks dulces y salados (papas fritas, chizitos, puflitos, golosinas)';
-  var LISTAS={1:'¿Qué incluye?: Invitaciones virtuales · Vajilla y servilletas · Mini disco con luces · Máquina de humo · Bola de boliche · Luces rítmicas · Mini escenario · Rincón de arte · Pelotero · Laberinto inflable · Cancha de fútbol · Metegol y tejo · Zona candy bar · Laberinto de elástico\nPara los papis: Sector de living con televisor LCD de 50"\nPara los más peques: Pelotero con zona blanda · Juegos de obstáculos · Tirolesa',2:LUNCH,3:LUNCH};
+  var LISTAS={1:'¿Qué incluye?: Estructural con laberinto · Inflable laberinto · Laberinto elástico · Tirolesa · Canchita de fútbol · Metegol · Tejo · Casa de muñecas y pintacaritas · Escenario para animación · Candy bar · Vajilla y servilletas · Invitaciones virtuales\nPara los más peques: Zona blanda con piscina de pelotas · Tobogán · Juegos para menores de 3 años\nEl salón: Acondicionado para frío y calor · Galería externa techada · Baños para grandes y chicos · Cambiador para bebés',2:LUNCH,3:LUNCH};
   var conListas=function(p,t){var m=/chiqui\s*combo\s*(\d)/i.exec(p.nombre||''),x=m&&LISTAS[m[1]];if(!x)return t;var l=String(t).split('\n');return [l[0],x].concat(l.slice(1)).join('\n')};
   var detalle=function(t){return String(t).split(/\n+/).map(function(l){l=l.trim();if(!l)return '';var m=/^([^:]{3,45}):\s*(.+)$/.exec(l);if(!m)return '<p class="for">'+esc(l)+'</p>';var it=m[2].split(' · ');
     return '<div class="lst"><h4>'+esc(m[1])+'</h4>'+(it.length>1?'<ul>'+it.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>'+esc(m[2])+'</p>')+'</div>'}).join('')};
