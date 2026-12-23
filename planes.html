@@ -257,6 +257,10 @@ window.__planes={clave:clave,cache:c,foto:T.listo.then(function(){return T.demo&
   .fl+.plus{margin-top:8px}
   .promo{background:var(--bg2);border:3px solid var(--pc)}.pcell .v{color:#fff}
   .sc{background:var(--bg2)!important}.sc .tx small{color:#fff}.sc .tx p{opacity:1}
+  .plan .for{margin:0 0 14px}
+  .lst{margin:0 0 14px}.lst h4{display:inline-block;background:#fff;color:var(--bg2);font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:8px}
+  .lst ul{list-style:none;display:grid;gap:5px;font-size:.92rem;line-height:1.35}.lst li{padding-left:16px;position:relative}.lst li:before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:#fff}
+  .lst p{font-size:.92rem;line-height:1.4}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EntertainmentBusiness","name":"CHIQUILANDIA","url":"https://chiquilandia.tuweeb.com/","description":"Salón de fiestas infantiles en Ciudad De Salta, Salta.","image":"https://chiquilandia.tuweeb.com/assets/marca/og.jpg?v=1","telephone":"+5493874686534","address":{"@type":"PostalAddress","streetAddress":"Los Tiatines 83","addressLocality":"Ciudad De Salta","addressRegion":"Salta","addressCountry":"AR"}}</script>
 </head>
@@ -451,7 +455,10 @@ function armar0(c){
   if(unif)grupos=[{dias:'',promo:false,unif:true,turnos:turnos,ref:turnos[0]}];
   var m0=planes[0];grupos.sort(function(a,b){return pr(m0,a.ref)-pr(m0,b.ref)||(a.ref.inicio<b.ref.inicio?-1:1)});
   var multi=grupos.length>1;
-  var cuota=function(p){return p.senaTipo==='pct'?'Con la seña del '+p.senaValor+'% te queda la fecha y el precio congelados.':'Con la seña te queda la fecha y el precio congelados.'};
+  var cuota=function(p){return p.senaTipo==='pct'?'Con la seña del '+p.senaValor+'% reservás día y horario. El precio se actualiza a la fecha del evento.':'Con la seña reservás día y horario. El precio se actualiza a la fecha del evento.'};
+  /* descripción en renglones: «Título: cosa · cosa · cosa» se muestra como lista con título; lo demás, como texto */
+  var detalle=function(t){return String(t).split(/\n+/).map(function(l){l=l.trim();if(!l)return '';var m=/^([^:]{3,45}):\s*(.+)$/.exec(l);if(!m)return '<p class="for">'+esc(l)+'</p>';var it=m[2].split(' · ');
+    return '<div class="lst"><h4>'+esc(m[1])+'</h4>'+(it.length>1?'<ul>'+it.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<p>'+esc(m[2])+'</p>')+'</div>'}).join('')};
   $('planes').innerHTML=planes.map(function(p,i){
     var d=String(p.descripcion||''),mm=/\.\s+(?=[A-ZÁÉÍÓÚÑ])/.exec(d),m=mm?mm.index:-1,prim=m>0?d.slice(0,m):'',resto=m>0?d.slice(m+mm[0].length):d;
     var chips=prim&&prim.indexOf(' · ')>0?prim.split(' · ').map(function(x){return '<b>'+esc(x)+'</b>'}).join(''):'';
@@ -466,7 +473,7 @@ function armar0(c){
       var hrs=g.turnos.map(function(t){return frP(t)}).join(' · ')+' hs';
       return '<div class="band">'+tag+'<h4>'+tit+'</h4><div class="hrs">'+esc(hrs)+'</div><div class="pr"><strong>'+money(v)+'</strong><em>transferencia o efectivo</em></div></div>'}).join('');
     var top=!!c.pgDestacado&&i===Math.floor(planes.length/2)&&planes.length>=3;
-    return '<article class="plan'+(top?' top':'')+'"'+pcStyle(i)+'>'+(window.TEMA&&TEMA.demo&&!TEMA.cliente?'<span class="ejemplo">Plan de ejemplo</span>':'')+(top&&c.pgDestacado?'<span class="badge">'+esc(c.pgDestacado)+'</span>':'')+'<h2>'+esc(window.__tabSolo?String(p.nombre).replace(/\s·\s(Mediodía|Tarde|Finde)\b/i,''):p.nombre)+'</h2>'+(chips?'<div class="meta">'+chips+'</div>':'')+(resto?'<p class="for">'+esc(resto)+'</p>':'')+'<div class="bands">'+bands+'</div><p class="sena">'+cuota(p)+'</p><a class="go" href="./reservar/'+(TPa.length?'?plan='+encodeURIComponent(p.id)+(gp.length===1&&gp[0].turnos.length===1?'&turno='+encodeURIComponent(gp[0].turnos[0].id):''):'')+'">'+esc(c.pgBotonPlan||'Reservar este combo')+'</a></article>'}).join('');
+    return '<article class="plan'+(top?' top':'')+'"'+pcStyle(i)+'>'+(window.TEMA&&TEMA.demo&&!TEMA.cliente?'<span class="ejemplo">Plan de ejemplo</span>':'')+(top&&c.pgDestacado?'<span class="badge">'+esc(c.pgDestacado)+'</span>':'')+'<h2>'+esc(window.__tabSolo?String(p.nombre).replace(/\s·\s(Mediodía|Tarde|Finde)\b/i,''):p.nombre)+'</h2>'+(chips?'<div class="meta">'+chips+'</div>':'')+(resto?detalle(resto):'')+'<div class="bands">'+bands+'</div><p class="sena">'+cuota(p)+'</p><a class="go" href="./reservar/'+(TPa.length?'?plan='+encodeURIComponent(p.id)+(gp.length===1&&gp[0].turnos.length===1?'&turno='+encodeURIComponent(gp[0].turnos[0].id):''):'')+'">'+esc(c.pgBotonPlan||'Reservar este combo')+'</a></article>'}).join('');
   $('upgrade').innerHTML=planes.map(function(p,i){
     var inv=/hasta\s+(\d+)\s+invitados/i.exec(p.descripcion||''),dif=null;
     if(i>0){var q=planes[i-1];dif=Math.min.apply(null,turnos.map(function(t){return pr(p,t)-pr(q,t)}));if(!isFinite(dif))dif=p.precio-q.precio}
@@ -477,7 +484,7 @@ function armar0(c){
       return '<div class="pcell"><h4>'+esc(p.nombre)+'</h4><div class="v">'+money(v)+(ah>0?'<s>'+money(mx)+'</s>':'')+'</div><div class="l">'+esc((gp.et||'promo').toLowerCase())+' · transferencia o efectivo</div>'+(ah>0?'<span class="sv">Ahorrás '+money(ah)+'</span>':'')+'</div>'}).join('');
     var p2=planes[Math.min(1,planes.length-1)],v2=pr(p2,gp.ref),m2=Math.max.apply(null,turnos.map(function(t){return pr(p2,t)}));
     var cuando=esc(dias(gp.dias).toLowerCase())+', '+esc(gp.turnos.map(function(t){return frP(t)}).join(' · '))+' hs';
-    sec.innerHTML='<div class="promo" aria-labelledby="pro"'+pcStyle(3)+'><span class="pill">'+esc(c.pgPromoPill||'Promo')+'</span><h2 id="pro">'+esc(c.pgPromoTitulo||'')+'</h2><p class="t">'+esc(c.pgPromoTexto||'')+' <b>Válida '+cuando+(hastaMes(gp.ref)?', '+hastaMes(gp.ref):'')+'.</b></p><div class="pgrid">'+cel+'</div>'+(m2>v2?'<p class="calc">¿Cómo se calcula el ahorro? Es el precio más alto del combo (tachado) menos el precio de la promo. Por ejemplo, '+esc(p2.nombre)+': '+money(m2)+' − '+money(v2)+' = '+money(m2-v2)+'.</p>':'')+'<a class="btn" href="./reservar/">❄️ '+esc(c.pgPromoBoton||'Reservar')+'</a><small>Con la seña te queda la fecha y el precio congelados.</small></div>';
+    sec.innerHTML='<div class="promo" aria-labelledby="pro"'+pcStyle(3)+'><span class="pill">'+esc(c.pgPromoPill||'Promo')+'</span><h2 id="pro">'+esc(c.pgPromoTitulo||'')+'</h2><p class="t">'+esc(c.pgPromoTexto||'')+' <b>Válida '+cuando+(hastaMes(gp.ref)?', '+hastaMes(gp.ref):'')+'.</b></p><div class="pgrid">'+cel+'</div>'+(m2>v2?'<p class="calc">¿Cómo se calcula el ahorro? Es el precio más alto del combo (tachado) menos el precio de la promo. Por ejemplo, '+esc(p2.nombre)+': '+money(m2)+' − '+money(v2)+' = '+money(m2-v2)+'.</p>':'')+'<a class="btn" href="./reservar/">❄️ '+esc(c.pgPromoBoton||'Reservar')+'</a><small>La seña reserva día y horario. El precio se actualiza a la fecha del evento.</small></div>';
     sec.hidden=false}else sec.hidden=true;
   /* opiniones de Google Maps: solo si el salón las prendió en el panel y cargó puntuación y cantidad */
   var os=$('opinionesSec'),pu=String(c.pgOpinionesPuntaje||'').trim(),ca=String(c.pgOpinionesCantidad||'').trim();
