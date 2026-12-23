@@ -220,7 +220,9 @@ function asisCombo() {
 
 /* ───── 2. datos y confirmación ───── */
 const senaDe = (p, pr) => p.senaTipo === 'pct' ? Math.round(pr * Math.min(100, Math.max(0, p.senaValor)) / 100) : p.senaTipo === 'monto' ? Math.min(pr, p.senaValor) : 0;
-const extrasMonto = () => { const q = n => Math.max(0, Math.min(200, Math.round(Number((document.querySelector('[name=' + n + ']') || {}).value) || 0))); return (q('ninosExtra') + q('adultosExtra')) * (Number(S.pub.extraPrecio) || 0); };
+/* config.json "extrasSolo": combos (por nombre) que cobran invitados extra online; el precio del panel es uno solo, así que en los demás no se ofrece */
+const conExtras = p => !S.cfg.extrasSolo || !!(p && S.cfg.extrasSolo.includes(String(p.nombre || '').trim()));
+const extrasMonto = () => { if (!conExtras(S.plan)) return 0; const q = n => Math.max(0, Math.min(200, Math.round(Number((document.querySelector('[name=' + n + ']') || {}).value) || 0))); return (q('ninosExtra') + q('adultosExtra')) * (Number(S.pub.extraPrecio) || 0); };
 function formulario(error) {
   const s = S.slot, metodos = [S.pub.pagoTransferencia && ['transferencia', 'Transferencia bancaria', 'Te pasamos los datos y la reserva queda guardada para vos.'], S.pub.pagoMercadoPago && ['mercadopago', 'Mercado Pago', 'Pagás online con tarjeta o saldo.']].filter(Boolean);
   const tp = (S.cfg.tipos || []).find(x => x.clave === tipoDe(s && s.etiqueta)) || {};   // tipo de evento del horario (ej. noche: sin datos del cumpleañero ni invitados extra)
@@ -231,6 +233,7 @@ function formulario(error) {
     h('label', null, h('input', { type: 'radio', name: 'modo', value: 'sena', checked: !S.pagoTotal, onchange: () => { S.pagoTotal = false; act(); } }), h('div', null, h('b', { class: 'm-sena' }))),
     h('label', null, h('input', { type: 'radio', name: 'modo', value: 'total', checked: !!S.pagoTotal, onchange: () => { S.pagoTotal = true; act(); } }), h('div', null, h('b', { class: 'm-total' }))));
   const act = () => {
+    const exBox = f && f.querySelector('.extras'); if (exBox) { exBox.hidden = !conExtras(S.plan); if (exBox.hidden) exBox.querySelectorAll('input').forEach(i => { i.value = '0'; }); }
     const c00 = cur(), ex = extrasMonto(), c0 = c00 && ex > 0 ? { ...c00, precio: c00.precio + ex, sena: senaDe(c00, c00.precio + ex) } : c00, dsc = Number(S.plan && S.plan.descTotal) || 0, conDesc = !!(c0 && tieneP && dsc > 0), tot = conDesc && S.pagoTotal ? Math.round(c0.precio * (100 - dsc) / 100) : null;
     const c = tot != null ? { ...c0, precio: tot, sena: tot } : c0;
     incluyeEl.textContent = S.plan && (S.plan.ninos > 0 || S.plan.adultos > 0) ? 'Incluye ' + [S.plan.ninos > 0 && S.plan.ninos + ' niños', S.plan.adultos > 0 && S.plan.adultos + ' adultos'].filter(Boolean).join(' y ') : ''; incluyeEl.hidden = !incluyeEl.textContent;
