@@ -38,5 +38,6 @@ Revisado el 2026-12-23.
 
 **A medias**
 - Dirección: se muestra «Los Tiatines 83, Ciudad de Salta, Salta» (la de la ficha, fijada en `tema.js`) hasta que se cargue en el panel (Ajustes); la del panel manda.
-- Horarios, % de seña (30) y fotos: son los del molde; faltan los reales.
+- Horarios y % de seña (30): son los del molde; faltan los reales (Ronaldo se los está preguntando al salón). Confirmar también si el ChiquiCombo 1 es para 40 o 60 personas.
+- Fotos: 12 reales de su folleto (`assets/galeria/chiqui-*.webp`), chicas de origen (370 px) y agrandadas; pedirles las originales. Si suben fotos propias en el panel, la galería muestra esas.
 - Google Search Console y Bing: sin verificar todavía (se suman cuando Ronaldo tenga los códigos).

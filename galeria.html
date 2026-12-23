@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<script src="./tema.js?v=70"></script>
+<script src="./tema.js?v=71"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Fotos — CHIQUILANDIA</title>
 <meta name="description" content="Fotos de CHIQUILANDIA, salón de fiestas infantiles en Ciudad De Salta, Salta." />
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="./assets/galeria/galeria-01.webp" />
+<link rel="preload" as="image" href="./assets/galeria/chiqui-07.webp" />
 <style>
   @font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(./assets/inv/baloo2-700.woff2) format('woff2')}
   @font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(./assets/inv/baloo2-800.woff2) format('woff2')}
@@ -218,12 +218,18 @@
 /* Para sumar fotos: copiarlas a assets/galeria/ y agregar una línea acá.
    src = archivo, t = título, d = descripción corta, pos = qué parte se ve en pantallas angostas (ej. '50% 40%'), big = 1 para que se vea más grande en la grilla. */
 var FOTOS=[
- {src:'./assets/galeria/galeria-01.webp',t:'Un planeta entero para festejar',d:'El salón visto de punta a punta',pos:'50% 50%',big:1},
- {src:'./assets/galeria/galeria-02.webp',t:'Acá empieza la fiesta',d:'Los anfitriones te reciben en el centro del salón',pos:'50% 40%'},
- {src:'./assets/galeria/galeria-03.webp',t:'Torre de juegos y tobogán',d:'Para trepar, deslizarse y explorar',pos:'40% 50%'},
- {src:'./assets/galeria/galeria-04.webp',t:'El arco del marciano',d:'La entrada al planeta más divertido',pos:'50% 50%'},
- {src:'./assets/galeria/galeria-05.webp',t:'Hamacas y rincón de juegos',d:'Espacio para jugar sin parar',pos:'50% 50%'},
- {src:'./assets/galeria/galeria-06.webp',t:'Rayuela y colores en el piso',d:'Para saltar y jugar desde que llegás',pos:'45% 50%',wide:1}
+ {src:'./assets/galeria/chiqui-07.webp',t:"El salón completo",d:"Juegos, mesas y espacio para todos",pos:'50% 50%',big:1},
+ {src:'./assets/galeria/chiqui-11.webp',t:"El pelotero",d:"Dos niveles para trepar y tirarse",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-06.webp',t:"Zona para los más peques",d:"Pelotero blando con pelotas y toboganes",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-04.webp',t:"Inflable, metegol y tejo",d:"Para jugar en equipo",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-02.webp',t:"Toboganes y puentes",d:"El pelotero por dentro",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-05.webp',t:"Rincón de consolas",d:"Para los fanáticos de los jueguitos",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-10.webp',t:"La casita",d:"Un rincón para jugar a la casa",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-08.webp',t:"Laberinto de obstáculos",d:"Para cruzar de punta a punta",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-01.webp',t:"Sector para los papis",d:"Mesas cómodas cerca de los juegos",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-03.webp',t:"Rincón de café",d:"Y cambiador para bebés",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-12.webp',t:"Mesas para los grandes",d:"Un lugar tranquilo para charlar",pos:'50% 50%'},
+ {src:'./assets/galeria/chiqui-09.webp',t:"La entrada",d:"Desde acá ya se ven los juegos",pos:'50% 50%'}
 ];
 function __galeria(){
 (function(){
@@ -297,14 +303,14 @@ if(emb)document.querySelectorAll('a[href^="./"]:not(.weeb-back)').forEach(functi
   function go(){if(ini)return;ini=1;__galeria()}
   if(!T.demoId){go();return}
   var EJ='./assets/demo/ejemplo-galeria.webp';
-  FOTOS=[1,2,3,4,5,6].map(function(i){return{src:EJ,t:'Tu foto va acá',d:'Cambiá esta imagen y este texto desde tu panel',pos:'50% 50%',big:i===1?1:0,wide:i===6?1:0}});
+  if(!T.cliente)FOTOS=[1,2,3,4,5,6].map(function(i){return{src:EJ,t:'Tu foto va acá',d:'Cambiá esta imagen y este texto desde tu panel',pos:'50% 50%',big:i===1?1:0,wide:i===6?1:0}});
   setTimeout(go,7000);
   T.listo.then(function(){
     var D=T.demo;if(!D){return}
     var nom=String(T.nombre||D.nombre||'').trim(),h=document.getElementById('t');
     if(nom&&h){[].slice.call(h.querySelectorAll('.nom')).forEach(function(n){n.remove()});nom.split(/\s+/).forEach(function(w,i){var sp=document.createElement('span');sp.className='w';sp.style.setProperty('--i',4+i);sp.innerHTML='<span><em></em></span>';sp.querySelector('em').textContent=w;h.appendChild(document.createTextNode('\n      '));h.appendChild(sp)})}
     return (window.DEMO_BACKEND?window.DEMO_BACKEND.fetch('./?action=config').then(function(r){return r.json()}):T.cliente?fetch('./reservar/config.json').then(function(r){return r.json()}).then(function(cf){return fetch(cf.api+'?action=config'+(cf.cliente?'&cl='+encodeURIComponent(cf.cliente):''))}).then(function(r){return r.json()}):Promise.reject()).then(function(j){
-      var rows=((j&&j.data&&j.data.contenido)||[]).filter(function(x){return x.seccion==='galeria'&&x.imagen});
+      var rows=((j&&j.data&&j.data.contenido)||[]).filter(function(x){return x.seccion==='galeria'&&x.imagen&&!/ejemplo-galeria/.test(x.imagen)});
       if(rows.length)FOTOS=rows.map(function(x,i){return{src:/^(https?:|data:)/i.test(x.imagen)?x.imagen:'./'+String(x.imagen).replace(/^\.\//,''),t:x.titulo||'',d:x.texto||'',pos:'50% 50%',big:i===0&&rows.length>2?1:0,wide:0}})
     }).catch(function(){})
   }).then(go,go)
