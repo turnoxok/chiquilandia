@@ -35,9 +35,11 @@ var M={rojo:'cf1518',rosa:'cf3780',naranja:'ef9d16',azul:'2a3f92',verde:'71a42e'
   /* dirección de la ficha: se usa mientras en el panel (Ajustes) no haya una cargada */
   dir:'Los Tiatines 83, Ciudad de Salta, Salta'};
 function sinDir(x){x=String(x||'').trim();return !x||/^Tu direcci[oó]n/i.test(x)}
+/* la ciudad va siempre, así el mapa no busca la calle en otra provincia */
+function conCiudad(x){return sinDir(x)?M.dir:/salta/i.test(x)?String(x).trim():String(x).trim()+', Ciudad de Salta, Salta'}
 function mapaDe(dir){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dir)}
 /* completa la dirección y el mapa en los datos que usan combos y reservas */
-T.completar=function(c){if(c){if(sinDir(c.direccion))c.direccion=M.dir;if(!c.mapsUrl)c.mapsUrl=mapaDe(c.direccion)}return c};
+T.completar=function(c){if(c){c.direccion=conCiudad(c.direccion);if(!c.mapsUrl)c.mapsUrl=mapaDe(c.direccion)}return c};
 T.marca=M;T.planColores=['#'+M.azul,'#'+M.verde,'#'+M.rosa,'#'+M.naranja];
 function aDemo(d){if(T.cliente)return{color:M.rojo,color2:M.rosa,color3:M.azul,color4:M.naranja,logo:M.logo,logo3d:'',nombre:d.nombre||''};return{color:d.color||'',color2:d.color2||'',color3:d.color3||'',color4:d.color4||'',logo:d.logo||'',logo3d:d.logo3d||'',nombre:d.nombre||''}}
 var SUSP=false;function suspender(sus){SUSP=sus;var e=document.getElementById('tema-susp');if(!sus){if(e)e.remove();return}
@@ -161,7 +163,7 @@ T.silBox=function(){try{var sp=T.logo3dRaw.split(','),sx=/;base64/i.test(sp[0])?
 T.datosDemo=function(){var d=T.demo;if(!d)return null;if(T._dd)return T._dd;var x=d.datos||{},c={};
   /* lo que se carga en el panel (Ajustes) de esta demo manda sobre lo del alta */
   try{var st=JSON.parse(localStorage.getItem('tuweeb-demo-v1:'+d.id)||'null'),f=st&&st.e&&st.e.hojas&&st.e.hojas.Config||[];f.forEach(function(r){if(r&&r[0])c[r[0]]=r[1]});if(d.fichaV&&localStorage.getItem('tuweeb-fv:'+d.id)!==d.fichaV){['direccion','mapsUrl'].forEach(function(k){if(x[k]!==undefined)c[k]=x[k]});if(x.whatsapp)c.whatsapp=x.whatsapp}}catch(e){}
-  var wa=String(c.whatsapp||d.whatsapp||x.whatsapp||'').replace(/\D/g,''),dir=String(c.direccion||x.direccion||'').trim(),mp=String(c.mapsUrl||x.mapsUrl||'').trim();if(sinDir(dir))dir=T.cliente?M.dir:'';
+  var wa=String(c.whatsapp||d.whatsapp||x.whatsapp||'').replace(/\D/g,''),dir=String(c.direccion||x.direccion||'').trim(),mp=String(c.mapsUrl||x.mapsUrl||'').trim();if(T.cliente)dir=conCiudad(dir);else if(sinDir(dir))dir='';
   return T._dd={nombre:d.nombre||T.nombre||'Tu salón',dir:dir,generica:!dir,wa:wa,tel:wa?'+'+wa:'',maps:mp||(dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dir):'')}};
 /* aviso para los botones que todavía no tienen su dato */
 T.avisoSinConfig=function(tipo){var t=document.getElementById('tw-aviso');if(t)t.remove();var ws=/wa/.test(tipo||''),vd=/vid/.test(tipo||''),pn=T.demoId?T.raiz+'panel/?d='+T.demoId+(vd?'&activar=1':''):T.raiz+'panel/';
