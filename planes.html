@@ -377,8 +377,8 @@ function quizArmar(c){
   var box=$('quiz');if(!box)return;
   if(!(window.__asistente)||(c.salones||[]).length>1){box.hidden=true;return}
   if(!box.__ok){var d=new Date(),hoy=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-    box.innerHTML='<h2>Armá la fiesta en un minuto</h2><p class="qs">Contanos del cumple y te mostramos los días más económicos, los horarios libres y los combos que te convienen.</p>'+
-      '<form class="qf"><label><span>¿Cuándo es el cumple?</span><input name="cumple" type="date" required min="'+hoy+'"></label><label><span>Nombre del cumpleañero/a</span><input name="nino" required maxlength="60" autocomplete="off"></label><label><span>¿Cuántos años cumple?</span><input name="edad" type="number" min="1" max="18" inputmode="numeric" required></label><button class="go qgo">Ver días y precios</button></form>';
+    box.innerHTML='<h2>Armá la fiesta en un minuto</h2><p class="qs">Contanos del cumple, elegí el combo y te mostramos los días y horarios libres.</p>'+
+      '<form class="qf"><label><span>¿Cuándo es el cumple?</span><input name="cumple" type="date" required min="'+hoy+'"></label><label><span>Nombre del cumpleañero/a</span><input name="nino" required maxlength="60" autocomplete="off"></label><label><span>¿Cuántos años cumple?</span><input name="edad" type="number" min="1" max="18" inputmode="numeric" required></label><button class="go qgo">Elegir el combo</button></form>';
     box.querySelector('form').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);var q={cumple:f.get('cumple'),nino:String(f.get('nino')||'').trim(),edad:f.get('edad')};if(window.TEMA&&TEMA.demo&&!TEMA.cliente)q.d=TEMA.demo.id;location.href='./reservar/?'+new URLSearchParams(q).toString()};
     box.__ok=1}
   box.hidden=false;
