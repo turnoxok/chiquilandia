@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<script src="./tema.js?v=71"></script>
+<script src="./tema.js?v=72"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Combos y precios — CHIQUILANDIA</title>
 <meta name="description" content="Combos, precios y horarios de CHIQUILANDIA en Ciudad De Salta, Salta. Reservá tu fecha online." />
@@ -456,7 +456,7 @@ function armar0(c){
   if(unif)grupos=[{dias:'',promo:false,unif:true,turnos:turnos,ref:turnos[0]}];
   var m0=planes[0];grupos.sort(function(a,b){return pr(m0,a.ref)-pr(m0,b.ref)||(a.ref.inicio<b.ref.inicio?-1:1)});
   var multi=grupos.length>1;
-  var cuota=function(p){return p.senaTipo==='pct'?'Con la seña del '+p.senaValor+'% reservás día y horario. El precio se actualiza a la fecha del evento.':'Con la seña reservás día y horario. El precio se actualiza a la fecha del evento.'};
+  var cuota=function(p){return p.senaTipo==='pct'?'Con la seña del '+p.senaValor+'% reservás día y horario. El precio se actualiza a la fecha del evento.':p.senaTipo==='monto'&&p.senaValor>0?'Se seña con '+money(p.senaValor)+' y el saldo se paga cuando termina el evento. El precio se actualiza a la fecha del evento.':'Con la seña reservás día y horario. El precio se actualiza a la fecha del evento.'};
   /* descripción en renglones: «Título: cosa · cosa · cosa» se muestra como lista con título; lo demás, como texto */
   /* menús y listas de cada ChiquiCombo (no entran en la descripción del panel, que admite 400 letras). Se suman a lo que diga el panel, según el número del combo */
   var LUNCH='Menú para los papis: Sándwich de miga · Empanadas (carne, jamón y queso) · Pizzas · Papas fritas · Arrollado de dulce de leche · Maicenitas · Cubanitos y suspiros rellenos con dulce de leche · Espacio para preparar infusiones (café, mate)\nMenú para los peques: Sándwich de miga · Panchos · Pizzas · Maicenitas · Cubanitos y suspiros rellenos con dulce de leche · Snacks dulces y salados (papas fritas, chizitos, puflitos, golosinas)';

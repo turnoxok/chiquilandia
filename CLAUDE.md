@@ -35,9 +35,9 @@ Revisado el 2026-12-23.
 - 2026-12-23 · Marca nueva, pedida por Ronaldo: rojo #CF1518 dominante, blanco para letras y acentos rosa #CF3780, naranja #EF9D16, azul #2A3F92 y verde #71A42E. Logo nuevo «Salón de eventos» en todo el sitio (`assets/marca/logo.svg`) y con volumen en el 3D (`logo-fondo.svg` silueta blanca + `logo-letras.svg` letras rojas). Páginas con fondo rojo y cada combo con su color. WhatsApp y mapa andando.
 - **Ojo:** los colores y el logo de la web salen del bloque «CHIQUILANDIA: marca propia» de `tema.js` y mandan sobre la ficha del admin y el panel. Si cambian, se cambian ahí. Sigue valiendo aunque se vuelva a publicar el 3D desde el editor.
 - 2026-12-23 · ChiquiCombo 1, 2 y 3 reales (precio, cantidades e invitados extra) cargados en el panel, sacados de su folleto (elsitiodelpelotero.com). La descripción del panel admite 400 letras: las listas de menú y de «qué incluye» están en `planes.html` (`LISTAS`, por número de combo). Los textos y preguntas de ejemplo se reemplazan por los reales desde `tema.js` (`TXT`, `REAL`); si se cambian en el panel, manda el panel. Ojo: su seña NO congela el precio.
+- 2026-12-23 · Datos que pasó Lorena (el salón) por WhatsApp, cargados en el panel: turnos todos los días 12 a 14:30, 15 a 17:30 y 18 a 20:30, más viernes y sábado 21 a 23:30; ChiquiCombo 1 para 60 personas; seña fija de $100.000 y saldo al terminar el evento; media hora extra $70.000; se entra 5 minutos antes. Los turnos viejos del molde quedaron pausados.
 
 **A medias**
 - Dirección: se muestra «Los Tiatines 83, Ciudad de Salta, Salta» (la de la ficha, fijada en `tema.js`) hasta que se cargue en el panel (Ajustes); la del panel manda.
-- Horarios y % de seña (30): son los del molde; faltan los reales (Ronaldo se los está preguntando al salón). Confirmar también si el ChiquiCombo 1 es para 40 o 60 personas.
 - Fotos: 12 reales de su folleto (`assets/galeria/chiqui-*.webp`), chicas de origen (370 px) y agrandadas; pedirles las originales. Si suben fotos propias en el panel, la galería muestra esas.
 - Google Search Console y Bing: sin verificar todavía (se suman cuando Ronaldo tenga los códigos).
