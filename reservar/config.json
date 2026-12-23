@@ -3,5 +3,17 @@
  "volver": "../",
  "asistente": true,
  "cliente": "chiquilandia",
- "extrasSolo": ["ChiquiCombo 1"]
+ "extrasSolo": [
+  "ChiquiCombo 1"
+ ],
+ "extrasPlan": {
+  "ChiquiCombo 2": {
+   "nino": 5300,
+   "adulto": 6100
+  },
+  "ChiquiCombo 3": {
+   "nino": 6300,
+   "adulto": 7000
+  }
+ }
 }
